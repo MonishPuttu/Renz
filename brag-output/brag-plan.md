@@ -26,14 +26,22 @@
 | 5 | 15.8–18.4 | **Iterate** | "Keep chatting. It keeps building." + tech chips |
 | 6 | 18.4–21.0 | **Outro** | Logo + "Idea to app in seconds." + renzai.vercel.app |
 
-## Voice-over version (39s)
-The final `brag.mp4` is the extended cut with narration. Voice: Kokoro TTS (`af_heart`), generated locally. Each scene's timeline was stretched to fit its line (entrances and transitions keep their original speed; only the hold in the middle of each scene slows down), the soundtrack was re-timed to match, and the music ducks under the voice. Some spellings below are written for the voice, e.g. "Ani-Talk", "R-x Check".
+## Recruiter cut (36 s, no narration)
+The current `brag.mp4` is aimed at recruiters and hiring managers: the product story above, then an engineering segment and a "Built by" end card. No voice-over.
 
-| # | Time | Narration |
-|---|------|-----------|
-| 1 | 0.0–3.6s | What do you want to build today? |
-| 2 | 3.6–10.5s | With Renz, you don't start from a blank project. You just describe it. Say, a Kanban board, like Trello. |
-| 3 | 10.5–17.5s | An AI model plans the project, and streams the code, file by file, into a real code editor. |
-| 4 | 17.5–26.8s | Then a WebContainer installs the dependencies and starts the dev server, so your app runs live, right in the browser. No local setup. |
-| 5 | 26.8–32.9s | Want changes? Keep chatting in the sidebar, and Renz keeps building on the same project. |
-| 6 | 32.9–38.7s | Renz. Idea to app, in seconds. Try the live demo today. |
+| Time | Segment |
+|------|---------|
+| 0–18.4 s | Product cut (scenes above) |
+| 18.4–30.0 s | **Under the hood**: architecture (React + Redux / Monaco editor → SSE stream → Express backend / Streaming XML parser → LLM / WebContainer) → **Why it's built this way** (3 decisions) → **Stack** |
+| 30.0–32.4 s | Product outro |
+| 32.4–end | **Built by Monish Puttu**: Software engineer · full-stack, AI & ML systems · this project shows LLM application engineering, Streaming protocols, Developer tooling, Parsing untrusted output · github.com/monishputtu · monishputtu.com |
+
+Engineering decisions shown:
+1. **Stream, don't wait** — Tokens arrive over SSE and an incremental parser finalises each file the moment it completes.
+2. **Templates first** — Every project starts from a known-good React or Node template, so the model writes the app, not boilerplate.
+3. **Run code in the browser** — WebContainers install and serve the app client-side: no server sandboxes to secure or pay for.
+
+Stack: React, TypeScript, Redux Toolkit, Monaco, Express, Server-Sent Events, Ollama, WebContainers
+Metrics: none (no measured numbers to show)
+
+Sources for re-rendering are in `brag-output/src/` (composition, `tech.config.js`, `audio.json`); rebuild with the `project-showcase` skill's `recruiter_cut.py`.
